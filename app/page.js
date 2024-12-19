@@ -1,101 +1,109 @@
-import Image from "next/image";
+'use client';
+import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [duration, setDuration] = useState(1); // Default 1 minute
+  const [timeLeft, setTimeLeft] = useState(null);
+  const [isActive, setIsActive] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    let interval;
+    if (isActive && !isPaused && timeLeft > 0) {
+      interval = setInterval(() => {
+        setTimeLeft((time) => time - 1);
+      }, 1000);
+    } else if (timeLeft === 0) {
+      setIsActive(false);
+      if (typeof window !== 'undefined') {
+        new Audio('/meditation-bell.mp3').play().catch(e => console.log('Audio play failed:', e));
+      }
+    }
+    return () => clearInterval(interval);
+  }, [isActive, timeLeft, isPaused]);
+
+  const startMeditation = () => {
+    setTimeLeft(duration * 60);
+    setIsActive(true);
+    setIsPaused(false);
+  };
+
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center p-8 bg-blue-100">
+      <div className="max-w-md w-full space-y-8 p-6 rounded-lg border border-foreground/10 bg-blue-300">
+        <h1 className="text-3xl font-bold text-center font-[family-name:var(--font-geist-sans)]">
+          Mindful Moments
+        </h1>
+        
+        <div className="space-y-4">
+          <div className="flex items-center justify-center space-x-4">
+            <button 
+              onClick={() => setDuration(Math.max(1, duration - 1))}
+              className="p-2 rounded-full hover:bg-foreground/10"
+              disabled={isActive}
+            >
+              -
+            </button>
+            <span className="text-xl font-[family-name:var(--font-geist-mono)]">
+              {duration} min
+            </span>
+            <button 
+              onClick={() => setDuration(duration + 1)}
+              className="p-2 rounded-full hover:bg-foreground/10"
+              disabled={isActive}
+            >
+              +
+            </button>
+          </div>
+
+          <div className="text-center">
+            <div className="text-4xl font-[family-name:var(--font-geist-mono)] mb-4">
+              {timeLeft ? formatTime(timeLeft) : '0:00'}
+            </div>
+
+            <div className="space-x-4">
+              {!isActive ? (
+                <button
+                  onClick={startMeditation}
+                  className="px-6 py-2 bg-blue-600 text-white rounded-full hover:opacity-90 transition-opacity"
+                >
+                  Start
+                </button>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setIsPaused(!isPaused)}
+                    className="px-6 py-2 bg-red-200 text-background rounded-full hover:opacity-90 transition-opacity"
+                  >
+                    {isPaused ? 'Resume' : 'Pause'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      setIsActive(false);
+                      setTimeLeft(null);
+                    }}
+                    className="px-6 py-2 border border-foreground rounded-full hover:bg-foreground/10 transition-colors"
+                  >
+                    Reset
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="text-center text-sm text-foreground/70 mt-8">
+          <p>Breathe in, breathe out.</p>
+          <p>A gentle sound will play when your session ends.</p>
+        </div>
+      </div>
     </div>
   );
 }
