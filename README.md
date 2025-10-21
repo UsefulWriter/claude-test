@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Claude iOS App
+
+A React Native iOS app built with Expo, created by Claude.
+
+## Features
+
+- Counter example with increment/decrement functionality
+- Simple todo list with task management
+- iOS-optimized UI with native styling
+- Built with React Native and Expo
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js (v16 or later)
+- npm or yarn
+- Expo Go app on your iOS device (for testing on physical device)
+- Xcode (for iOS simulator - macOS only)
+
+### Installation
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Running the App
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+#### On iOS Simulator (macOS only):
+```bash
+npm run ios
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+#### On Physical Device:
+1. Install the Expo Go app from the App Store
+2. Start the development server:
+```bash
+npm start
+```
+3. Scan the QR code with your camera app
+4. Open the link in Expo Go
+
+#### On Web (for testing):
+```bash
+npm run web
+```
+
+## Project Structure
+
+```
+.
+├── App.js              # Main app component
+├── app.json            # Expo configuration
+├── assets/             # Images and fonts
+├── package.json        # Dependencies
+└── index.js           # Entry point
+```
+
+## iOS Configuration
+
+The app is configured with the following iOS-specific settings:
+- Bundle Identifier: `com.claude.iosapp`
+- Supports iPad
+- iOS version: 1.0.0
+
+## Development
+
+To modify the app:
+1. Edit `App.js` to change the UI and functionality
+2. Update `app.json` to configure app settings
+3. Add assets to the `assets/` folder
+
+## Building for Production
+
+To build a standalone iOS app:
+```bash
+# Install EAS CLI
+npm install -g eas-cli
+
+# Configure EAS
+eas build:configure
+
+# Build for iOS
+eas build --platform ios
+```
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+- [React Native Documentation](https://reactnative.dev/)
+- [Expo Documentation](https://docs.expo.dev/)
+- [React Native Tutorial](https://reactnative.dev/docs/tutorial)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Private
